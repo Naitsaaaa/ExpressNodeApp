@@ -2,6 +2,8 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const app = express();
+const server = http.createServer(app);
+const http = require('http');
 
 app.get('/', (req, res) => {
     res.send("Welcome to the Fitness App API");
