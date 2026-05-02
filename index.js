@@ -3,11 +3,9 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const http = require('http');
 const app = express();
-const server = http.createServer(app);
-
 
 app.use(cors({
-    origin: 'https//your-vite-app-url.vercel.app',
+    origin: 'https://your-vite-app-url.vercel.app',
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true
 }));
@@ -65,7 +63,6 @@ mongoose
     .then(() => console.log("MongoDB connected successfully"))
     .catch((err) => {
         console.error("MongoDB connection error: ", err);
-        process.exit(1);
     });
 
 const fitnessSchema = new mongoose.Schema({
@@ -77,7 +74,7 @@ const fitnessSchema = new mongoose.Schema({
     date: { type: Date, default: Date.now }
 });
 
-const FitnessModel = mongoose.model('FitnessData', fitnessSchema);
+const FitnessModel = mongoose.models.FitnessData || mongoose.model('FitnessData', fitnessSchema);
 
 app.post('/submit', async (req, res) => {
     try {
@@ -94,9 +91,10 @@ const submitFitnessApp = require('./API/submit');
 app.use('/api', submitFitnessApp);
 
 const PORT = process.env.PORT || 5000;
+if (process.env.NODE_ENV === 'production') {
+    app.listen(PORT, () => {
+        console.log(`Server is running on port http://localhost:${PORT}`);
+    });
+}
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port http://localhost:${PORT}`);
-});
-
-module.exports = FitnessModel;
+module.exports = app;
