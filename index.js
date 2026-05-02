@@ -6,6 +6,13 @@ const app = express();
 const server = http.createServer(app);
 
 
+app.use(cors({
+    origin: 'https//your-vite-app-url.vercel.app',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    credentials: true
+}));
+app.use(express.json());
+
 app.get('/', (req, res) => {
     res.send(`
         <html>
@@ -61,16 +68,35 @@ mongoose
         process.exit(1);
     });
 
+const fitnessSchema = new mongoose.Schema({
+    foodItem: [String],
+    calories: Number,
+    workoutType: String,
+    workoutDuration: Number,
+    workoutIntensity: String,
+    date: { type: Date, default: Date.now }
+});
 
-app.use(cors());
-app.use(express.json());
+const FitnessModel = mongoose.model('FitnessData', fitnessSchema);
+
+app.post('/submit', async (req, res) => {
+    try {
+        const newData = new FitnessModel(req.body); 
+        await newData.save();
+        res.json({ message: "Data saved successfully!" });
+    } catch (error) {
+        res.status(500).json({ message: "Error saving data", error });
+    }   
+});
 
 const submitFitnessApp = require('./API/submit');
 
-app.use('/submit', submitFitnessApp);
+app.use('/api', submitFitnessApp);
 
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
     console.log(`Server is running on port http://localhost:${PORT}`);
 });
+
+module.exports = FitnessModel;
