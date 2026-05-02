@@ -1,9 +1,10 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+const http = require('http');
 const app = express();
 const server = http.createServer(app);
-const http = require('http');
+
 
 app.get('/', (req, res) => {
     res.send(`
