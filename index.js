@@ -54,7 +54,7 @@ app.get('/', (req, res) => {
 });
 
 mongoose
-    .connect("mongodb://Jomari_Holgado:JomariPUP2026@ac-whqxh7m-shard-00-00.oads9xx.mongodb.net:27017,ac-whqxh7m-shard-00-01.oads9xx.mongodb.net:27017,ac-whqxh7m-shard-00-02.oads9xx.mongodb.net:27017/FitnessApp?ssl=true&replicaSet=atlas-jthdga-shard-0&authSource=admin&appName=expressNodeDB")
+    .connect(process.env.MONGO_URI)
     .then(() => console.log("MongoDB connected successfully"))
     .catch((err) => {
         console.error("MongoDB connection error: ", err);
